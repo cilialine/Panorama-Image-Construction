@@ -1,5 +1,3 @@
-% 202333180046 施维
-
 % 代码特征：
 % 1. 自动加载指定文件夹中的多张图像（支持 JPG/PNG）。
 % 2. 改进的相位相关（Improved Phase Correlation）用于快速、可靠地判断图像重叠关系。
@@ -28,7 +26,7 @@
 
 function panorama_enhanced()
 
-%% ==================== 参数配置 ====================
+%% 参数配置 
 imFolder = 'C:\Users\11364\Downloads\ipcv assignment2\ipcv assignment2\images';
 
 % 图像处理参数
@@ -74,8 +72,8 @@ logFID = fopen(params.logFile, 'w');
 fprintf(logFID, '=== Enhanced Panorama Stitching Log ===\n');
 fprintf(logFID, 'Time: %s\n\n', datestr(now));
 
-%% ==================== STEP 1: 图像加载 ====================
-fprintf('【步骤 1/6】图像加载 Loading Images...\n');
+%%STEP 1: 图像加载
+fprintf('图像加载 Loading Images...\n');
 tLoad = tic;
 
 imgFiles = dir(fullfile(imFolder, '*.jpg'));
@@ -107,8 +105,8 @@ end
 perfStats.loadTime = toc(tLoad);
 fprintf('✓ 加载完成 [%.2fs]\n\n', perfStats.loadTime);
 
-%% ==================== STEP 2: 改进的相位相关 ====================
-fprintf('【步骤 2/6】相位相关计算 Phase Correlation (论文核心方法)\n');
+%%STEP 2: 改进的相位相关
+fprintf('相位相关计算 Phase Correlation (论文核心方法)\n');
 tPhase = tic;
 
 peakMat = zeros(N,N);
@@ -141,8 +139,8 @@ if params.showPeakMatrix
 end
 fprintf('\n');
 
-%% ==================== STEP 3: 自动排序 ====================
-fprintf('【步骤 3/6】自动图像排序 Auto-Sorting (论文算法)\n');
+%% STEP 3: 自动排序 
+fprintf('自动图像排序 Auto-Sorting (论文算法)\n');
 tSort = tic;
 
 % 找最大峰值对
@@ -184,8 +182,8 @@ fprintf('最终顺序: [%s]\n', num2str(order));
 fprintf(logFID, '排序结果: %s\n', mat2str(order));
 fprintf('\n');
 
-%% ==================== STEP 4: 智能拼接 ====================
-fprintf('【步骤 4/6】智能拼接 Intelligent Stitching\n');
+%%STEP 4: 智能拼接
+fprintf('智能拼接 Intelligent Stitching\n');
 tStitch = tic;
 
 panorama = imgs{order(1)};
@@ -327,9 +325,9 @@ imwrite(im2uint8(panoramaProcessed), params.outputUncropped);
 fprintf('已保存未裁剪版本: %s\n', params.outputUncropped);
 fprintf('  尺寸: %d x %d\n\n', size(panoramaProcessed,2), size(panoramaProcessed,1));
 
-%% ==================== STEP 6: 智能裁剪并保存 ====================
+%% STEP 6: 智能裁剪并保存
 if params.enableCropping
-    fprintf('【步骤 6/6】智能裁剪\n');
+    fprintf('智能裁剪\n');
     tCrop = tic;
     
     panoramaCropped = smartCrop(panoramaProcessed, params.cropThreshold);
@@ -408,7 +406,7 @@ fprintf('完整版本: %s\n\n', params.outputUncropped);
 end % 主函数结束
 
 
-%% ==================== 辅助函数 ====================
+%% 辅助函数 
 
 function peak = improvedPhaseCorrelation(img1, img2)
 % 改进的相位相关算法（论文核心）
